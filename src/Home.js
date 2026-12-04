@@ -4,7 +4,7 @@
 //   - disponibilidad: disponibilidad_publica()  (cerrado / lleno / con espacio, desde la agenda real)
 // Las cifras y testimonios del diseño original quedan apagados (MOSTRAR_CIFRAS)
 // hasta tener datos reales que los respalden.
-import { URL_REGISTRO, URL_PARA_DENTISTAS, URL_ACCESO_DENTISTAS } from './lib/enlaces';
+import { URL_REGISTRO, URL_PARA_DENTISTAS, URL_ACCESO_DENTISTAS, URL_APP_PACIENTES } from './lib/enlaces';
 import React, { useEffect, useState } from 'react';
 import supabase from './lib/supabase';
 import './home.css';
@@ -120,6 +120,7 @@ export default function Home({ irADirectorio }) {
 
       {/* Franja para dentistas (solo celular; en escritorio está el botón en la barra) */}
       <a className="top-dentista" href={URL_PARA_DENTISTAS}>¿Eres dentista? <strong>Crea tu perfil gratis →</strong></a>
+      <a className="top-paciente" href={URL_APP_PACIENTES}>¿Eres paciente? <strong>Entra a tu app: citas, pagos y cuidados →</strong></a>
 
       {/* NAV */}
       <nav className="nav">
@@ -131,6 +132,7 @@ export default function Home({ irADirectorio }) {
           <button className="nl nl-hide" onClick={() => irASeccion('especialidades')}>¿Cómo funciona?</button>
           <button className="nl nl-hide" onClick={() => irASeccion('para-dentistas')}>Para dentistas</button>
           <a className="nl nl-hide nl-dentista" href={URL_PARA_DENTISTAS}>Soy dentista</a>
+          <a className="nl nl-hide nl-paciente" href={URL_APP_PACIENTES} title="Tus citas, pagos y cuidados con tu dentista">🦷 Mi app</a>
           <button className="nl nl-cta" onClick={() => irADirectorio({})}>Agendar cita</button>
         </div>
       </nav>
